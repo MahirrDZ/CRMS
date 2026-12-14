@@ -28,7 +28,8 @@ public class Crime {
         this.yCoordinate = yCoordinate;
     }
 
-
+    public ObjectId getId() { return id; }
+    public void setId(ObjectId id) { this.id = id; }
     public String getCrimeId() { return crimeId; }
     public void setCrimeId(String crimeId) { this.crimeId = crimeId; }
     public String getTitle() { return title; }
