@@ -6,9 +6,7 @@ import org.bson.types.ObjectId;
 public class Prisoner {
     @BsonId
     private ObjectId id;
-    @BsonId
     private ObjectId criminalRecordId;
-    @BsonId
     private ObjectId chargeSheetId;
     private String prisonerId;
     private String name;
