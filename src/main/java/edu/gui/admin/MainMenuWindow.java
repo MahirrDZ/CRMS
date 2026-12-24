@@ -1,6 +1,7 @@
 package edu.gui.admin;
 import edu.gui.LoginWindow;
 import edu.gui.records.AddCriminalWindow;
+import edu.gui.records.EditRecordsWindow;
 
 import javax.swing.*;
 import java.awt.*;
@@ -54,7 +55,15 @@ public class MainMenuWindow extends JFrame {
             });
         }
         if (role.equalsIgnoreCase("Detective") || role.equalsIgnoreCase("Admin")) {
-            addButton(buttonPanel, "Edit Criminal Records", e -> uskoro());
+            addButton(buttonPanel, "Edit Criminal Records", e -> {
+                EditRecordsWindow editRecordsWindow = new EditRecordsWindow();
+                JFrame frame = new JFrame("Edit Criminal Records");
+                frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+                frame.add(editRecordsWindow.panel1);
+                frame.pack();
+                frame.setLocationRelativeTo(null);
+                frame.setVisible(true);
+            });
             addButton(buttonPanel, "Search Criminal Records", e -> uskoro());
         }
         JButton logoutButton = new JButton("Logout");
