@@ -9,40 +9,44 @@ import java.util.List;
 import java.util.Optional;
 
 public class PrisonerService {
-    public PrisonerRepository prisonerRepository;
+    private final PrisonerRepository prisonerRepository;
 
-    public PrisonerService(PrisonerRepository prisonerRepository) {
-        this.prisonerRepository = prisonerRepository;
+    public PrisonerService() {
+        this.prisonerRepository = new PrisonerRepository();
     }
-    public boolean addPrisoner(String prisonerId, String name, ObjectId criminalRecordId, ObjectId chargeSheetId, String crime, String prison, String sentence, String status, String dateIncarcerated, String addedBy) {
-        if(prisonerRepository.findByPrisonerId(prisonerId).isPresent());
+
+    public void addPrisoner(String prisonerId, String name, ObjectId criminalRecordId, ObjectId chargeSheetId, String crime, String prison, String sentence, String status, String dateIncarcerated, String addedBy) {
+        if(prisonerRepository.findByPrisonerId(prisonerId).isPresent())
         {
             System.out.println("Prisoner with ID " + prisonerId + " already exists.");
+            return;
         }
         Prisoner prisoner = new Prisoner(prisonerId, name, criminalRecordId, chargeSheetId, crime, prison, sentence, status, dateIncarcerated, addedBy);
         prisonerRepository.save(prisoner);
-
-        return true;
 
     }
 
     public List<Prisoner> getAllPrisoners() {
         return prisonerRepository.findAll();
     }
+
     public Optional<Prisoner> getPrisonerByAppId(String prisonerId) {
         return prisonerRepository.findByPrisonerId(prisonerId);
     }
+
     public Optional<Prisoner> getPrisonerByObjectId(ObjectId objectId) {
         return prisonerRepository.findById(objectId);
+    }
 
+    public List<Prisoner> getPrisonersByCriminalRecordId(String criminalRecordId){
+        return prisonerRepository.findByField("criminalRecordId", criminalRecordId);
     }
-    public Optional<Prisoner> getPrisonerByCriminalRecordId(String criminalRecordId){
-        return prisonerRepository.findOneByField("criminalRecordId", criminalRecordId);
+
+    public List<Prisoner> getPrisonersByChargeSheetId(String chargeSheetId){
+        return prisonerRepository.findByField("chargeSheetId", chargeSheetId);
     }
-    public Optional<Prisoner> getPrisonerByChargeSheetId(String chargeSheetId){
-        return prisonerRepository.findOneByField("chargeSheetId", chargeSheetId);
-    }
-    public boolean UpdatePrisoner(String prisonerId, String name, ObjectId criminalRecordId, ObjectId chargeSheetId, String crime, String prison, String sentence, String status, String dateIncarcerated, String addedBy){
+
+    public boolean updatePrisoner(String prisonerId, String name, ObjectId criminalRecordId, ObjectId chargeSheetId, String crime, String prison, String sentence, String status, String dateIncarcerated, String addedBy){
         Optional<Prisoner> optionalPrisoner= prisonerRepository.findByPrisonerId(prisonerId);
 
         Bson updates=new Document("$set", new Document()
@@ -55,14 +59,39 @@ public class PrisonerService {
                 .append("status", status)
                 .append("dateIncarcerated", dateIncarcerated)
                 .append("addedBy", addedBy));
-        if(optionalPrisoner.isPresent())
-        {
+
+        if(optionalPrisoner.isPresent()) {
             prisonerRepository.update(optionalPrisoner.get().getId(), updates);
             System.out.println("Prisoner updated successfully");
             return true;
         }
 
         else {
+            System.out.println("Prisoner not found");
+            return false;
+        }
+
+    }
+
+    public boolean deletePrisonerByAppId(String prisonerId) {
+        Optional<Prisoner> optionalPrisoner = prisonerRepository.findByPrisonerId(prisonerId);
+        if (optionalPrisoner.isPresent()) {
+            prisonerRepository.deleteById(optionalPrisoner.get().getId());
+            System.out.println("Prisoner deleted successfully");
+            return true;
+        } else {
+            System.out.println("Prisoner not found");
+            return false;
+        }
+    }
+
+    public boolean deletePrisonerById(ObjectId id) {
+        Optional<Prisoner> optionalPrisoner = prisonerRepository.findById(id);
+        if (optionalPrisoner.isPresent()) {
+            prisonerRepository.deleteById(id);
+            System.out.println("Prisoner deleted successfully");
+            return true;
+        } else {
             System.out.println("Prisoner not found");
             return false;
         }

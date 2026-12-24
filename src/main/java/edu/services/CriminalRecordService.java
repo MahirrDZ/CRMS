@@ -7,6 +7,7 @@ import org.bson.types.ObjectId;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 public class CriminalRecordService {
     private final CriminalRecordRepository criminalRecordRepository;
@@ -15,11 +16,11 @@ public class CriminalRecordService {
         this.criminalRecordRepository = new CriminalRecordRepository();
     }
 
-    public CriminalRecord addRecord(String recordId, String name, String crime,
+    public CriminalRecord addRecord(String name, String crime,
                                     int sentenceYears, String gender,
                                     String nationality, String bailStatus,
                                     String jailTerm) {
-
+        String recordId = "CR-" + UUID.randomUUID();
         CriminalRecord record = new CriminalRecord(recordId, name, crime, sentenceYears, gender, nationality, bailStatus, jailTerm);
 
         criminalRecordRepository.save(record);
@@ -34,16 +35,15 @@ public class CriminalRecordService {
         return criminalRecordRepository.findByRecordId(recordId);
     }
 
-   public Optional<CriminalRecord> findRecordByObjectId(String objectId) {
-        return criminalRecordRepository.findById(new ObjectId(objectId));
+   public Optional<CriminalRecord> findRecordByObjectId(ObjectId objectId) {
+        return criminalRecordRepository.findById(objectId);
     }
 
-   public boolean updateRecord(String recordId, String name, String crime,
+   public boolean updateRecord(ObjectId objectId, String name, String crime,
                          int sentenceYears, String gender,
                          String nationality, String bailStatus,
                          String jailTerm) {
-
-       Optional<CriminalRecord> optionalRecord = criminalRecordRepository.findByRecordId(recordId);
+       Optional<CriminalRecord> optionalRecord = criminalRecordRepository.findById(objectId);
 
        Bson updates = new Document("$set", new Document()
                 .append("name", name)
@@ -56,10 +56,10 @@ public class CriminalRecordService {
 
        if (optionalRecord.isPresent()) {
             criminalRecordRepository.update(optionalRecord.get().getId(), updates);
-            System.out.println("Updated record with recordId: " + recordId);
+            System.out.println("Updated record with objectId: " + objectId);
             return true;
        } else {
-            System.out.println("Record with recordId: " + recordId + " not found.");
+            System.out.println("Record with objectId: " + objectId + " not found.");
             return false;
        }
 
@@ -77,8 +77,8 @@ public class CriminalRecordService {
         }
    }
 
-   public boolean deleteRecord(String objectId) {
-       Optional<CriminalRecord> optionalRecord = criminalRecordRepository.findById(new ObjectId(objectId));
+   public boolean deleteRecord(ObjectId objectId) {
+       Optional<CriminalRecord> optionalRecord = criminalRecordRepository.findById(objectId);
        if (optionalRecord.isPresent()) {
            criminalRecordRepository.deleteById(optionalRecord.get().getId());
            System.out.println("Deleted record with ObjectId: " + objectId);
