@@ -58,10 +58,6 @@ public class LoginWindow extends JFrame {
         String username = usernameField.getText().trim();
         String password = new String(passwordField.getPassword()).trim();
         String selectedRole = roleComboBox.getSelectedItem().toString();
-        //Test login
-        username="admin";
-        password="1234";
-        selectedRole="Admin";
 
         if (username.isEmpty() || password.isEmpty()) {
             JOptionPane.showMessageDialog(this,

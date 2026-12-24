@@ -1,7 +1,6 @@
 package edu.repository;
 import edu.model.CriminalRecord;
-import org.bson.Document;
-import org.bson.conversions.Bson;
+
 
 import java.util.Optional;
 

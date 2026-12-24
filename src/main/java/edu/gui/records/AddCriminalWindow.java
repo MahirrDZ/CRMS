@@ -38,9 +38,7 @@ public class AddCriminalWindow {
             jailTermField.setText("");
         });
 
-        addRecordButton.addActionListener(e -> {
-           addCriminalRecord();
-        });
+        addRecordButton.addActionListener(e -> addCriminalRecord());
 
     }
 

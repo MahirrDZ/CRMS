@@ -1,9 +1,7 @@
 package edu.services;
 import edu.model.CrimeType;
-import edu.model.CriminalRecord;
 import edu.repository.CrimeRepository;
 import edu.model.Crime;
-import edu.repository.UserRepository;
 import org.bson.Document;
 import org.bson.conversions.Bson;
 import org.bson.types.ObjectId;
