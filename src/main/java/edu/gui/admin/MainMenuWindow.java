@@ -1,7 +1,9 @@
 package edu.gui.admin;
 import edu.gui.LoginWindow;
+import edu.gui.crimes.CrimeWindow;
 import edu.gui.records.AddCriminalWindow;
 import edu.gui.records.EditRecordsWindow;
+import edu.gui.records.ViewAllRecordsWindow;
 
 import javax.swing.*;
 import java.awt.*;
@@ -35,36 +37,41 @@ public class MainMenuWindow extends JFrame {
                 + username + "!</h1><p style='text-align:center;'>Your role: <b>"
                 + role + "</b></p></html>", SwingConstants.CENTER);
         mainPanel.add(welcomeLabel, BorderLayout.NORTH);
-        addButton(buttonPanel, "View All Criminal Records", e -> uskoro());
-        addButton(buttonPanel, "View All Crime Records", e -> uskoro());
+        addButton(buttonPanel, "View All Criminal Records", e -> new ViewAllRecordsWindow().setVisible(true));
+        addButton(buttonPanel, "View All Crime Records", e -> new CrimeWindow(role).setVisible(true));
         addButton(buttonPanel, "View All Complaints", e -> uskoro());
         addButton(buttonPanel, "View All Charge Sheets", e -> uskoro());
         addButton(buttonPanel, "View All Prisoners", e -> uskoro());
         addButton(buttonPanel, "Crime Mapping", e -> uskoro());
         if (role.equalsIgnoreCase("Admin")) {
-            addButton(buttonPanel, "Add/Remove Users", e -> uskoro());
-            addButton(buttonPanel, "Assign Roles & Activate Users", e -> uskoro());
-            addButton(buttonPanel, "Add Criminal Record", e -> {
-                AddCriminalWindow addCriminalWindow = new AddCriminalWindow();
-                JFrame frame = new JFrame("Add Criminal Record");
-                frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-                frame.add(addCriminalWindow.panel1);
-                frame.pack();
-                frame.setLocationRelativeTo(null);
-                frame.setVisible(true);
-            });
+            addButton(buttonPanel, "Add/Remove Users",
+                    e -> new AddRemoveUserWindow(username).setVisible(true));
+            addButton(buttonPanel, "Assign Roles & Activate Users", e -> new AssignRoleWindow(username).setVisible(true));
+            addButton(buttonPanel, "Add Criminal Record",
+                    e -> {
+                        AddCriminalWindow addCriminalWindow = new AddCriminalWindow();
+                        JFrame frame = new JFrame("Add Criminal Record");
+                        frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+                        frame.setContentPane(addCriminalWindow.panel1);
+                        frame.pack();
+                        frame.setLocationRelativeTo(null);
+                        frame.setVisible(true);
+                    });
+
         }
         if (role.equalsIgnoreCase("Detective") || role.equalsIgnoreCase("Admin")) {
-            addButton(buttonPanel, "Edit Criminal Records", e -> {
-                EditRecordsWindow editRecordsWindow = new EditRecordsWindow();
-                JFrame frame = new JFrame("Edit Criminal Records");
-                frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-                frame.add(editRecordsWindow.panel1);
-                frame.pack();
-                frame.setLocationRelativeTo(null);
-                frame.setVisible(true);
-            });
+            addButton(buttonPanel, "Edit Criminal Records",
+                    e -> {
+                        EditRecordsWindow editRecordsWindow = new EditRecordsWindow();
+                        JFrame frame = new JFrame("Edit Criminal Records");
+                        frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+                        frame.setContentPane(editRecordsWindow.panel1);
+                        frame.pack();
+                        frame.setLocationRelativeTo(null);
+                        frame.setVisible(true);
+                    });
             addButton(buttonPanel, "Search Criminal Records", e -> uskoro());
+
         }
         JButton logoutButton = new JButton("Logout");
         logoutButton.addActionListener(e -> logout());
